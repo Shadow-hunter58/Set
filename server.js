@@ -9,6 +9,9 @@ const crypto = require('crypto');
 let PORT = parseInt(process.env.PORT, 10) || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const CUSTOM_CATEGORIES_FILE = path.join(__dirname, 'custom_categories.txt');
+const SERVER_START_TIME = Date.now();
+const APP_VERSION = '1.2.0';
+const APP_BUILD_ID = '20261128-v8';
 
 // --- PRESET CATEGORIES ---
 const PRESET_CATEGORIES = {
@@ -1205,6 +1208,19 @@ const server = http.createServer((req, res) => {
       'Cache-Control': 'public, max-age=3600'
     });
     res.end();
+    return;
+  }
+
+  if (pathname === '/api/version') {
+    res.writeHead(200, {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0'
+    });
+    res.end(JSON.stringify({
+      version: APP_VERSION,
+      build: APP_BUILD_ID,
+      startedAt: SERVER_START_TIME
+    }));
     return;
   }
 

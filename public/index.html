@@ -17,11 +17,42 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
   <meta name="apple-mobile-web-app-title" content="SET!"/>
 
-  <!-- Service Worker Registration for PWA / Mobile Install -->
+  <!-- Service Worker Registration for PWA / Mobile Install & Live Auto-Update -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
+        navigator.serviceWorker.register('sw.js').then((reg) => {
+          // Immediately check for updates when page loads
+          reg.update().catch(() => {});
+
+          // Re-check for server updates when tab gains focus or phone is unlocked
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              reg.update().catch(() => {});
+            }
+          });
+
+          // Detect when a new service worker version is waiting or installed
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (newWorker) {
+              newWorker.addEventListener('statechange', () => {
+                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                  console.log('[AutoUpdate] New version detected and installed. Reloading...');
+                  window.location.reload();
+                }
+              });
+            }
+          });
+        }).catch(() => {});
+
+        let isRefreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!isRefreshing) {
+            isRefreshing = true;
+            window.location.reload();
+          }
+        });
       });
     }
 

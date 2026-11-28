@@ -475,6 +475,35 @@
     }
   }
 
+  const APP_BUILD_ID = '20261128-v8';
+
+  // Periodic Auto-Update Checker: Checks server for newly deployed versions
+  async function checkForServerUpdates() {
+    try {
+      // Don't auto-reload if player is actively in a live game
+      if (state.activeScreen === 'game' && state.activeRoom && state.activeRoom.status === 'PLAYING') {
+        return;
+      }
+      const res = await fetch(getApiUrl(`/api/version?_t=${Date.now()}`), { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.build && data.build !== APP_BUILD_ID) {
+          console.log(`[AutoUpdate] New build detected (${data.build}). Updating...`);
+          if ('caches' in window) {
+            try {
+              const keys = await caches.keys();
+              await Promise.all(keys.map(k => caches.delete(k)));
+            } catch (err) {}
+          }
+          showToast('Updating to latest version...', 'info');
+          setTimeout(() => {
+            window.location.reload(true);
+          }, 800);
+        }
+      }
+    } catch (e) {}
+  }
+
   // --- SCREEN SWITCHING ---
   function showLobbyScreen() {
     state.activeScreen = 'lobby';
@@ -2127,6 +2156,16 @@
     // Polling interval for open rooms feed
     setInterval(fetchRoomsList, 5000);
 
+    // Live Auto-Update Checking (Polls server for newest deployed version)
+    setInterval(checkForServerUpdates, 30000);
+    setTimeout(checkForServerUpdates, 3000);
+    window.addEventListener('focus', checkForServerUpdates);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        checkForServerUpdates();
+      }
+    });
+
     // Auto-launch match if requested via URL parameter (?play=1 or ?game=1)
     try {
       const urlParams = new URLSearchParams(window.location.search);
@@ -2144,6 +2183,7 @@
 
   // Expose global methods for onclick handlers
   window.setApp = {
+    checkForServerUpdates,
     triggerQuickPlay,
     openHostModal,
     closeHostModal,
