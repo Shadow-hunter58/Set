@@ -439,7 +439,7 @@
     if (state.serverUrl && !state.serverUrl.startsWith('file:') && !state.serverUrl.includes('localhost') && !state.serverUrl.includes('127.0.0.1')) {
       return state.serverUrl;
     }
-    return state.serverUrl || origin || 'http://localhost:3000';
+    return state.serverUrl || origin || 'https://set-game-v4l5.onrender.com';
   }
 
   function getQrImageUrl(url) {

@@ -26,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
     private WebView webView;
     private static final String PREFS_NAME = "SetGamePrefs";
     private static final String KEY_SERVER_URL = "server_url";
+    private static final String DEFAULT_ONLINE_URL = "https://set-game-v4l5.onrender.com";
     private static final String DEFAULT_LOCAL_URL = "file:///android_asset/index.html";
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -110,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void loadGame() {
         SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        String serverUrl = prefs.getString(KEY_SERVER_URL, null);
+        String serverUrl = prefs.getString(KEY_SERVER_URL, DEFAULT_ONLINE_URL);
 
         if (serverUrl != null && !serverUrl.isEmpty()) {
             webView.loadUrl(serverUrl);
