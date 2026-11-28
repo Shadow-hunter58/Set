@@ -442,6 +442,10 @@
     return state.serverUrl || origin || 'http://localhost:3000';
   }
 
+  function getQrImageUrl(url) {
+    return `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(url)}`;
+  }
+
   async function fetchServerIpInfo() {
     try {
       const res = await fetch(getApiUrl('/api/ip'));
@@ -455,7 +459,7 @@
         const finalUrl = getShareableUrl();
         const qrEl = document.getElementById('qrCodeImage');
         if (qrEl) {
-          qrEl.src = getApiUrl(`/api/qr?url=${encodeURIComponent(finalUrl)}`);
+          qrEl.src = getQrImageUrl(finalUrl);
         }
         const ipDisplay = document.getElementById('serverIpDisplay');
         if (ipDisplay) {
@@ -467,7 +471,7 @@
       const ipDisplay = document.getElementById('serverIpDisplay');
       if (ipDisplay) ipDisplay.textContent = finalUrl;
       const qrEl = document.getElementById('qrCodeImage');
-      if (qrEl) qrEl.src = `/api/qr?url=${encodeURIComponent(finalUrl)}`;
+      if (qrEl) qrEl.src = getQrImageUrl(finalUrl);
     }
   }
 
@@ -1507,7 +1511,7 @@
       const ipDisplay = document.getElementById('serverIpDisplay');
       if (ipDisplay) ipDisplay.textContent = activeUrl;
       const qrEl = document.getElementById('qrCodeImage');
-      if (qrEl) qrEl.src = getApiUrl(`/api/qr?url=${encodeURIComponent(activeUrl)}`);
+      if (qrEl) qrEl.src = getQrImageUrl(activeUrl);
 
       fetchServerIpInfo();
       modal.classList.remove('hidden');

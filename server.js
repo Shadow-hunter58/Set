@@ -1198,9 +1198,13 @@ const server = http.createServer((req, res) => {
     const isPublicHost = host && !host.startsWith('localhost') && !host.startsWith('127.0.0.1');
     const defaultUrl = renderUrl ? renderUrl.replace(/\/+$/, '') : (isPublicHost ? `${proto}://${host}` : `http://${PRIMARY_IP}:${PORT}`);
     const targetUrl = urlObj.searchParams.get('url') || defaultUrl;
-    const svg = QR.makeQR(targetUrl);
-    res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=3600' });
-    res.end(svg);
+    
+    // Redirect to standard high-contrast, scannable QR code generator
+    res.writeHead(302, { 
+      'Location': `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(targetUrl)}`,
+      'Cache-Control': 'public, max-age=3600'
+    });
+    res.end();
     return;
   }
 

@@ -605,8 +605,8 @@
       <p class="text-xs text-muted mb-3">Scan QR code or share URL with friends to join!</p>
 
       <!-- Live QR Code -->
-      <div class="w-44 h-44 bg-surface-lowest p-2 rounded-2xl border-2 border-primary-neon shadow-lg glow-cyan-sm mb-3 flex items-center justify-center">
-        <img id="qrCodeImage" src="/api/qr" alt="QR Code" class="w-full h-full object-contain rounded-xl" onerror="this.src='/api/qr?url=' + encodeURIComponent(window.location.origin)"/>
+      <div class="w-44 h-44 bg-white p-2.5 rounded-2xl border-2 border-primary-neon shadow-lg glow-cyan-sm mb-3 flex items-center justify-center">
+        <img id="qrCodeImage" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=https%3A%2F%2Fset-card-game.onrender.com" alt="QR Code" class="w-full h-full object-contain rounded-xl" onerror="this.src='/api/qr'"/>
       </div>
 
       <div class="flex items-center justify-center gap-1.5 text-[11px] font-mono text-muted mb-3 w-full px-2">
