@@ -311,25 +311,31 @@ body {
   transform: scale(0.94);
 }
 
-/* Avatar Picker Uniform Styling */
+/* Avatar Picker Uniform Styling - No Glowing Ring */
 .avatar-option {
   position: relative;
-  transition: transform 0.15s ease, opacity 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .avatar-option .avatar-box {
   background-color: var(--surface-high);
-  border: 2px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.avatar-option .avatar-badge {
+  opacity: 0;
+  transform: scale(0.5);
   transition: all 0.2s ease;
 }
 
 .avatar-option:not(.active-avatar) {
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
 .avatar-option:not(.active-avatar):hover {
-  opacity: 0.95;
+  opacity: 0.9;
 }
 
 .avatar-option.active-avatar {
@@ -337,10 +343,15 @@ body {
 }
 
 .avatar-option.active-avatar .avatar-box {
-  border-color: var(--primary-neon) !important;
-  box-shadow: 0 0 0 3px rgba(45, 90, 61, 0.2), 0 4px 10px rgba(45, 90, 61, 0.12) !important;
-  transform: translateY(-2px);
-  background-color: var(--surface-container) !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid rgba(45, 90, 61, 0.3) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.avatar-option.active-avatar .avatar-badge {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .avatar-option.active-avatar .avatar-label {
